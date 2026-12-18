@@ -102,27 +102,38 @@ If you are using a custom font size or display scaling, you may have to play wit
 
 If you are using Wayland, these settings appear to be the most compatible:
 
-    -- Wayland
-        out_to_x = false,
-        out_to_wayland = true,
+    -- x11 / wayland
+        output_backend = 'wayland',
 
     -- Window --
         own_window_type = 'override',
+        --own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
 
 If you are using X11, try these settings:
 
-    -- Wayland
-        --out_to_x = false,
-        --out_to_wayland = true,
+    -- x11 / wayland
+        output_backend = 'x11',
 
     -- Window --
         own_window_type = 'desktop',
+        --own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
 
-If you are using an older version of Conky, try uncommenting these lines:
+Or
+
+    -- Window --
+        own_window_type = 'normal',
+        own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
+
+If you are using an older version of Conky, you may have to uncomment these lines:
 
     -- Window --
         own_window_transparent = true,
         own_window_argb_visual = true,
+
+If you wish to display the widget on a specific screen, try uncommenting this line and modifying its value:
+
+    -- Size and position --
+        display = 'DP-2',
 
 More information on [Conky website](https://conky.cc/config_settings).
 
